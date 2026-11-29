@@ -283,8 +283,8 @@
 
     
     const PROFILE = {
-      name: "Your Name",
-      role: "Computer Science Student & Aspiring Software Developer",
+      name: "KYLE CHRISTIAN G. VILLAREAL",
+      role: "Information Technology Student & Aspiring Software Developer",
       tagline: "I build clean, useful web apps and enjoy turning ideas into working software.",
       welcome: "Welcome to my site. Take a look around and get in touch.",
       about:
@@ -295,8 +295,8 @@
     };
 
     const EDUCATION = [
-      { title: "B.S. in Computer Science", detail: "Your University · 2023 – 2027" },
-      { title: "Senior High School", detail: "Your School · 2021 – 2023" },
+      { title: "B.S. in Information Technology", detail: "Adamson University · 2026 – 2030" },
+      { title: "Senior High School", detail: "Angeles University Foundation · 2021 – 2023" },
     ];
 
     const INTERESTS = ["Web development", "Open source", "UI design", "Problem solving"];
@@ -316,19 +316,14 @@
       { id: "contact", label: "Contact" },
     ];
 
-    /* ================================================
-       COMPONENTS
-       ================================================ */
-
     function scrollToSection(event, id) {
       event.preventDefault();
       document.getElementById(id).scrollIntoView({ behavior: "smooth" });
     }
 
-    /* A section that slides up into view, and slides out when scrolled past */
     function Section({ id, children }) {
       const ref = useRef(null);
-      const [state, setState] = useState(""); // "", "visible", or "above"
+      const [state, setState] = useState(""); 
 
       useEffect(() => {
         const observer = new IntersectionObserver(
@@ -412,10 +407,6 @@
       );
     }
 
-    /* ================================================
-       PAGE SECTIONS
-       ================================================ */
-
     function Home() {
       return (
         <Section id="home">
@@ -474,7 +465,7 @@
         <Section id="contact">
           <h2>Contact</h2>
           <p className="lead">The best way to reach me is by email.</p>
-          <a className="button" href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
+          <a className="kyle.christian.villareal@adamson.edu.ph" href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
           <p className="social-links" style={{ marginTop: 24 }}>
             <a href={PROFILE.github}>GitHub</a>
             <a href={PROFILE.linkedin}>LinkedIn</a>
@@ -483,14 +474,9 @@
       );
     }
 
-    /* ================================================
-       APP
-       ================================================ */
-
     function App() {
       const [activeId, setActiveId] = useState("home");
 
-      // Highlight the nav link for the section currently on screen
       useEffect(() => {
         function updateActive() {
           let current = "home";
