@@ -11,7 +11,6 @@
   />
 
   <style>
-    /* ---------- Colors & base ---------- */
     :root {
       --bg: #0d1a30;
       --text: #e9eefb;
@@ -43,7 +42,6 @@
       margin: 0 0 16px;
     }
 
-    /* ---------- Layout ---------- */
     .layout {
       display: flex;
       max-width: 1100px;
@@ -69,7 +67,6 @@
       padding-left: 33px;
     }
 
-    /* ---------- Sidebar ---------- */
     .brand {
       margin: 0 0 42px;
       font-size: 21px;
@@ -91,13 +88,10 @@
       color: var(--text);
     }
 
-    /* ---------- Sections + slide animation ---------- */
     .section {
       min-height: 420px;
       padding: 46px 0 56px;
       border-bottom: 1px solid var(--line);
-
-      /* hidden state: waiting below the screen */
       opacity: 0;
       transform: translateY(70px);
       transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1),
@@ -109,7 +103,6 @@
       transform: none;
     }
 
-    /* scrolled past: slides up and out */
     .section.above {
       transform: translateY(-70px);
     }
@@ -118,7 +111,6 @@
       border-bottom: 0;
     }
 
-    /* ---------- Typography ---------- */
     h1 {
       margin: 6px 0 18px;
       font-size: 68px;
@@ -152,7 +144,6 @@
       font-size: 16px;
     }
 
-    /* ---------- Components ---------- */
     .avatar {
       display: grid;
       place-items: center;
@@ -227,7 +218,6 @@
       font-size: 16px;
     }
 
-    /* ---------- Mobile ---------- */
     @media (max-width: 760px) {
       .layout {
         display: block;
@@ -269,8 +259,7 @@
         grid-template-columns: 1fr;
       }
     }
-
-    /* Respect "reduce motion" accessibility setting */
+    
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .section {
@@ -285,7 +274,6 @@
 <body>
   <div id="root"></div>
 
-  <!-- React + Babel (so we can write JSX in the browser) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.24.7/babel.min.js"></script>
@@ -293,9 +281,7 @@
   <script type="text/babel">
     const { useState, useEffect, useRef } = React;
 
-    /* ================================================
-       EDIT YOUR INFO HERE
-       ================================================ */
+    
     const PROFILE = {
       name: "Your Name",
       role: "Computer Science Student & Aspiring Software Developer",
